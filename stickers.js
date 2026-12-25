@@ -1,6 +1,3 @@
-// Sticker illustrations, drawn as inline SVG so they stay sharp and load instantly.
-// Each function returns an <svg> string. The white die-cut border comes from the
-// shared #stk / #stk-sm filters in STICKER_DEFS.
 (function () {
   "use strict";
   var INK = "#161616", PAPER = "#fbfaf7", CREAM = "#efe9dc", BLUE = "#2f6bff", BLUE_LT = "#9ab8ff",
@@ -26,18 +23,13 @@
     return '<svg viewBox="' + vb + '" class="' + (cls || "") + '" aria-hidden="true" focusable="false">' + body + "</svg>";
   }
 
-  // ---------- Spreadsheet ----------
   function sheet() {
     var b = "";
-    // yellow tab behind the page
     b += '<rect x="226" y="66" width="30" height="34" rx="5" fill="' + GOLD + '" stroke="' + INK + '" stroke-width="3"/>';
-    // page
     b += '<rect x="8" y="12" width="236" height="172" rx="9" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="3"/>';
-    // formula bar
     b += '<path d="M8 21a9 9 0 0 1 9-9h218a9 9 0 0 1 9 9v21H8z" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="3"/>';
     b += '<text x="20" y="33" font-family="Georgia,serif" font-style="italic" font-size="13" fill="#fff">fx</text>';
     b += '<text x="42" y="32" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#fff">=NPV(rate, cash_flows)</text>';
-    // header row + row labels
     b += '<rect x="9.5" y="43.5" width="233" height="15" fill="' + CREAM + '"/>';
     b += '<rect x="9.5" y="58" width="30" height="124" fill="' + CREAM + '"/>';
     var cols = [40, 91, 142, 193], letters = "ABCD";
@@ -47,12 +39,10 @@
     for (var r = 0; r < 6; r++) {
       b += '<text x="25" y="' + (72 + r * 21) + '" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9.5" fill="' + INK + '" opacity=".7">' + (r + 1) + "</text>";
     }
-    // grid lines
     var g = "";
     [40, 91, 142, 193].forEach(function (x) { g += '<path d="M' + x + ' 43v140"/>'; });
     for (var y = 58; y <= 163; y += 21) g += '<path d="M9 ' + y + 'h234"/>';
     b += '<g stroke="' + INK + '" stroke-width="1.2" opacity=".32">' + g + "</g>";
-    // cell values as little bars (they fill in when clicked)
     var widths = [[30, 22, 34, 26], [26, 34, 20, 30], [34, 18, 28, 36], [22, 30, 36, 24], [30, 26, 22, 32], [36, 32, 30, 38]];
     var k = 0;
     widths.forEach(function (row, ri) {
@@ -62,16 +52,13 @@
         b += '<rect class="cell-bar" style="--i:' + k++ + '" x="' + x + '" y="' + yy + '" width="' + w + '" height="5" rx="2.5" fill="' + fill + '"/>';
       });
     });
-    // total row underline + selected cell
     b += '<path d="M40 163h203" stroke="' + INK + '" stroke-width="2"/>';
     b += '<rect class="sel" x="142" y="121" width="51" height="21" fill="none" stroke="' + BLUE + '" stroke-width="3"/>';
     b += '<rect class="sel" x="189" y="138" width="7" height="7" fill="' + BLUE + '" stroke="#fff" stroke-width="1.5"/>';
-    // halftone shade on the left edge
     b += '<rect x="9.5" y="43.5" width="30" height="139" fill="url(#ht)"/>';
     return svg("0 0 262 196", '<g filter="url(#stk)">' + b + "</g>", "art art-sheet");
   }
 
-  // ---------- Chart dashboard ----------
   function dash() {
     var b = "";
     b += '<rect x="8" y="8" width="424" height="174" rx="16" fill="' + DARK + '" stroke="' + INK + '" stroke-width="3"/>';
@@ -80,11 +67,9 @@
     b += '<circle cx="28" cy="23" r="5" fill="#ff6b6b"/><circle cx="44" cy="23" r="5" fill="' + GOLD + '"/><circle cx="60" cy="23" r="5" fill="' + GREEN + '"/>';
     b += '<rect x="80" y="14" width="96" height="18" rx="6" fill="' + DARK + '"/>';
     b += '<text x="90" y="27" font-family="ui-monospace,Menlo,monospace" font-size="10.5" fill="#c9ccd3">model.ipynb</text>';
-    // grid
     var g = "";
     for (var gy = 64; gy <= 160; gy += 24) g += '<path d="M24 ' + gy + 'h268"/>';
     b += '<g stroke="#3a3f4b" stroke-width="1" stroke-dasharray="3 4">' + g + "</g>";
-    // candles
     var closes = [40, 47, 43, 52, 48, 58, 55, 64, 60, 69, 66, 76, 72, 83];
     var open = 36, ma = [];
     var candles = "";
@@ -100,7 +85,6 @@
     });
     b += candles;
     b += '<path class="ma" pathLength="1" d="M' + ma.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L") + '" fill="none" stroke="' + GOLD + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>';
-    // KPI panel
     var kpi = [[52, BLUE, 62], [96, GREEN, 48], [140, CREAM, 0]];
     kpi.forEach(function (k) {
       b += '<rect x="304" y="' + k[0] + '" width="114" height="36" rx="8" fill="' + DARK2 + '" stroke="#3a3f4b" stroke-width="1.5"/>';
@@ -112,7 +96,6 @@
     return svg("0 0 440 190", '<g filter="url(#stk)">' + b + "</g>", "art art-dash");
   }
 
-  // ---------- Calculator ----------
   function calc() {
     var b = "";
     b += '<rect x="10" y="8" width="130" height="186" rx="18" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="3"/>';
@@ -132,7 +115,6 @@
     return svg("0 0 150 202", '<g filter="url(#stk)">' + b + "</g>", "art art-calc");
   }
 
-  // ---------- Coffee ----------
   function coffee() {
     var b = "";
     b += '<g class="steam" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0">' +
@@ -151,7 +133,6 @@
     return svg("0 0 170 142", b, "art art-coffee");
   }
 
-  // ---------- Poker chip ----------
   function chip() {
     var b = '<g filter="url(#stk)">';
     b += '<circle cx="55" cy="55" r="46" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="3"/>';
@@ -165,7 +146,6 @@
     return svg("0 0 110 110", b, "art art-chip");
   }
 
-  // ---------- Profile badge ----------
   function avatar() {
     var b = '<g filter="url(#stk)">';
     b += '<circle cx="50" cy="50" r="42" fill="' + CREAM + '" stroke="' + INK + '" stroke-width="3"/>';
@@ -176,10 +156,8 @@
     return svg("0 0 100 100", b, "art art-avatar");
   }
 
-  // ---------- Isometric bar chart (margin decoration) ----------
   function iso() {
     function bar(x, h, top, left, right, i) {
-      // x = base front-corner x, base y = 150
       var y = 150, w = 26, d = 15;
       return '<g class="iso-bar" style="--i:' + i + '">' +
         '<path d="M' + x + " " + y + "l" + -w + " " + -d + "v" + -h + "l" + w + " " + d + 'z" fill="' + left + '" stroke="' + INK + '" stroke-width="2" stroke-linejoin="round"/>' +
@@ -196,7 +174,6 @@
     return svg("0 0 210 210", b, "art art-iso");
   }
 
-  // ---------- Small icons for the "about" list ----------
   var MINI = {
     chart: '<rect x="4" y="16" width="6" height="11" rx="1.5" fill="' + BLUE_LT + '" stroke="' + INK + '" stroke-width="1.6"/><rect x="13" y="10" width="6" height="17" rx="1.5" fill="' + BLUE + '" stroke="' + INK + '" stroke-width="1.6"/><rect x="22" y="4" width="6" height="23" rx="1.5" fill="' + GOLD + '" stroke="' + INK + '" stroke-width="1.6"/><path d="M2 28h28" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round"/>',
     sheet: '<rect x="3" y="4" width="26" height="24" rx="3" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="1.6"/><path d="M3 10h26M3 16h26M3 22h26M11 4v24M20 4v24" stroke="' + INK + '" stroke-width="1" opacity=".45"/><rect x="11" y="16" width="9" height="6" fill="none" stroke="' + BLUE + '" stroke-width="1.8"/>',

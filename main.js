@@ -1,5 +1,3 @@
-// Renders the homepage from data.js and wires up the sticker interactions.
-// Layout lives here; content lives in data.js; artwork lives in stickers.js.
 (function () {
   "use strict";
   var S = window.SITE, ART = window.STICKERS;
@@ -8,7 +6,6 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // ---------- helpers ----------
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -41,14 +38,12 @@
 
   document.body.insertAdjacentHTML("afterbegin", ART.DEFS);
 
-  // ---------- hero text ----------
   document.querySelectorAll("[data-field]").forEach(function (el) {
     var v = S[el.getAttribute("data-field")];
     if (v) el.textContent = v;
   });
   $("name-mini").innerHTML = ART.mini("chart");
 
-  // Local time tooltip on the location
   (function () {
     var tip = $("loc-time");
     if (!tip || !S.timeZone) return;
@@ -60,7 +55,6 @@
     setInterval(tick, 1000);
   })();
 
-  // ---------- stickers ----------
   var STICKERS = [
     { key: "sheet", label: "spreadsheet" },
     { key: "dash", label: "chart dashboard" },
@@ -74,7 +68,6 @@
   }).join("");
   $("avatar").innerHTML = '<button type="button" aria-label="Wave the DR badge"><div class="body">' + ART.avatar() + "</div></button>";
 
-  // Entrance: stickers rise and settle one after another
   var stickerEls = document.querySelectorAll(".sticker");
   if (reduceMotion) {
     stickerEls.forEach(function (el) { el.classList.remove("pre"); });
@@ -84,7 +77,6 @@
     });
   }
 
-  // 3D tilt that follows the cursor
   function tilt(host, target, max, scale) {
     if (!finePointer || reduceMotion) return;
     host.addEventListener("pointerenter", function () { host.classList.add("hovering"); });
@@ -104,11 +96,10 @@
   var avatarBtn = $("avatar").querySelector("button");
   tilt($("avatar"), $("avatar").querySelector(".body"), 22, 1.08);
 
-  // Click: each sticker plays its own little animation
   function play(host) {
     if (reduceMotion) return;
     host.classList.remove("play");
-    void host.offsetWidth; // restart the animation
+    void host.offsetWidth;
     host.classList.add("play");
     clearTimeout(host._t);
     host._t = setTimeout(function () { host.classList.remove("play"); }, 1600);
@@ -137,7 +128,6 @@
   });
   avatarBtn.addEventListener("click", function () { play($("avatar")); });
 
-  // ---------- projects ----------
   var byYear = {};
   S.projects.forEach(function (p) { (byYear[p.year] = byYear[p.year] || []).push(p); });
   var years = Object.keys(byYear).sort(function (a, b) { return b - a; });
@@ -161,7 +151,6 @@
   }).join("");
   document.querySelectorAll(".thumb-wrap").forEach(function (w) { tilt(w, w.querySelector(".thumb"), 10, 1.03); });
 
-  // ---------- about ----------
   (function () {
     var h = new Date().getHours();
     $("about-h").textContent = h < 12 ? "Good morning!" : h < 18 ? "Good afternoon!" : "Good evening!";
@@ -169,7 +158,6 @@
     $("greet-right").innerHTML = ART.mini("coffee");
     $("iso").innerHTML = ART.iso();
     $("about-list").innerHTML = (S.about || []).map(function (a) {
-      // put the icon right after the bold lead-in, like a little sticker in the sentence
       var html = rich(a.text);
       var icon = ART.mini(a.icon);
       html = html.indexOf("</b>") > -1 ? html.replace("</b>", "</b>" + icon) : icon + html;
@@ -177,7 +165,6 @@
     }).join("");
   })();
 
-  // ---------- updates (grouped by month, no day shown) ----------
   var updates = S.updates.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
   var groups = [], seen = {};
   updates.forEach(function (u) {
@@ -192,13 +179,11 @@
       }).join("") + "</ol>";
   }).join("");
 
-  // ---------- skills ----------
   $("skill-list").innerHTML = S.skills.map(function (g, i) {
     return '<div class="skill-row reveal"><div class="label"><b>' + String(i + 1).padStart(2, "0") + "</b>" + esc(g.group) + "</div>" +
       '<ul class="chips">' + g.items.map(function (t) { return '<li class="chip">' + esc(t) + "</li>"; }).join("") + "</ul></div>";
   }).join("");
 
-  // ---------- contact links ----------
   $("link-list").innerHTML = S.links.filter(function (l) { return l.url; }).map(function (l) {
     var ext = isExternal(l.url);
     var row = '<a href="' + esc(l.url) + '"' + (ext ? NEW_TAB : "") + ">" + icon(l.icon) +
@@ -227,7 +212,6 @@
     });
   });
 
-  // ---------- scroll reveal ----------
   var revealEls = document.querySelectorAll(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {
     revealEls.forEach(function (el) { el.classList.add("in"); });
@@ -243,7 +227,6 @@
     });
   }
 
-  // ---------- active section in the nav ----------
   var navLinks = document.querySelectorAll(".topbar nav a, .ticks a");
   var sections = ["top", "projects", "about", "skills", "updates", "contact"].map(function (id) { return $(id); });
   function setActive() {
