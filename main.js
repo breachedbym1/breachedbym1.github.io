@@ -135,13 +135,15 @@
 
   $("project-list").innerHTML = years.map(function (y) {
     return '<div class="year reveal">' + ART.mini("folder") + "<span>" + y + "</span></div>" + byYear[y].map(function (p) {
-      var actions = '<a class="btn primary" href="' + esc(p.page) + '">Project page ' + ARROW_R + "</a>";
+      var external = /^https?:/.test(p.page);
+      var target = external ? NEW_TAB : "";
+      var actions = '<a class="btn primary" href="' + esc(p.page) + '"' + target + ">" + (external ? "View on GitHub " : "Project page ") + ARROW_R + (external ? NEW_TAB_SR : "") + "</a>";
       if (p.code) actions += '<a class="btn" href="' + esc(S.repoUrl + "/" + p.code) + '"' + NEW_TAB + ">" + icon("code", "ico-s") + " Code" + NEW_TAB_SR + "</a>";
       if (p.video) actions += '<a class="btn" href="' + esc(p.video) + '"' + NEW_TAB + ">" + icon("play", "ico-s") + " Video" + NEW_TAB_SR + "</a>";
       return '<article class="project reveal">' +
-        '<div class="thumb-wrap"><a class="thumb" href="' + esc(p.page) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(p.thumbnail) + '" alt="" width="1280" height="720" loading="lazy" decoding="async"></a></div>' +
+        '<div class="thumb-wrap"><a class="thumb" href="' + esc(p.page) + '"' + target + ' tabindex="-1" aria-hidden="true"><img src="' + esc(p.thumbnail) + '" alt="" width="1280" height="720" loading="lazy" decoding="async"></a></div>' +
         "<div>" +
-          '<div class="project-top"><h3><a href="' + esc(p.page) + '">' + esc(p.title) + "</a></h3>" +
+          '<div class="project-top"><h3><a href="' + esc(p.page) + '"' + target + ">" + esc(p.title) + (external ? NEW_TAB_SR : "") + "</a></h3>" +
           (p.status ? '<span class="badge">' + esc(p.status) + "</span>" : "") + "</div>" +
           "<p>" + esc(p.summary) + "</p>" +
           '<ul class="chips" aria-label="Tools">' + p.tools.map(function (t) { return '<li class="chip">' + esc(t) + "</li>"; }).join("") + "</ul>" +

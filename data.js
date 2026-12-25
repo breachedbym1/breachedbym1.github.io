@@ -29,6 +29,18 @@ window.SITE = {
 
   projects: [
     {
+      title: "Drone Program Finance Model",
+      year: 2026,
+      status: "In progress",
+      summary:
+        "What does it cost to build a small surveillance drone, and what should a startup bid on a 500-unit government contract? So far I've priced the parts list and modeled the cost of the first drone. The company and contract are hypothetical.",
+      thumbnail: "drone-cost.png",
+      thumbnailAlt:
+        "Cost of the first drone, $11,158, split into parts, labor and overhead, company overhead and ground equipment",
+      tools: ["SQL", "DuckDB", "Python"],
+      page: "https://github.com/breachedbym1/drone-fin-program"
+    },
+    {
       title: "Monte Carlo Bankroll Risk Model",
       year: 2026,
       status: "In progress",
@@ -45,6 +57,8 @@ window.SITE = {
   ],
 
   updates: [
+    { date: "2026-12-25", project: "Drone model", text: "Added labor, benefits and overhead using BLS wage data to get the cost of the first drone." },
+    { date: "2026-12-25", project: "Drone model", text: "Priced a 19-line parts list and loaded it into a SQL database." },
     { date: "2026-11-15", project: "Bankroll model", text: "Rewrote the project README and filled in project details on the site." },
     { date: "2026-11-12", project: "Bankroll model", text: "Launched the project site on GitHub Pages." },
     { date: "2026-11-11", project: "Bankroll model", text: "Made an animated replay of two simulated players with the same edge and opposite outcomes." },
