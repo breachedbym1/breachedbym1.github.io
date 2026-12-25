@@ -58,9 +58,9 @@ window.SITE = {
   ],
 
   reads: [
-    { title: "Zero to One", author: "Peter Thiel", about: "I like reading about how companies get off the ground.", progress: 62, cover: "yellow" },
-    { title: "Dune", author: "Frank Herbert", about: "Needed a break from business books.", progress: 35, cover: "blue" },
-    { title: "The Outsiders", author: "William N. Thorndike", about: "Wanted to see good capital allocation outside of a textbook.", progress: 10, cover: "cream" }
+    { title: "Zero to One", author: "Peter Thiel", about: "I like reading about how companies get off the ground.", progress: 62, cover: "rocket" },
+    { title: "Dune", author: "Frank Herbert", about: "Needed a break from business books.", progress: 35, cover: "dunes" },
+    { title: "The Outsiders", author: "William N. Thorndike", about: "Wanted to see good capital allocation outside of a textbook.", progress: 10, cover: "capital" }
   ],
 
   updates: [

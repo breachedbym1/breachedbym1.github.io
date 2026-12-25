@@ -182,7 +182,7 @@
   }).join("");
 
   $("read-list").innerHTML = S.reads.map(function (b) {
-    return '<li class="book reveal"><div class="cover ' + esc(b.cover) + '" aria-hidden="true"><b>' + esc(b.title) + "</b><span>" + esc(b.author) + "</span></div>" +
+    return '<li class="book reveal"><div class="cover ' + esc(b.cover) + '" aria-hidden="true">' + ART.book(b.cover) + "<b>" + esc(b.title) + "</b></div>" +
       "<h3>" + esc(b.title) + '</h3><p class="by">' + esc(b.author) + '</p><p class="about-book">' + esc(b.about) + "</p>" +
       '<div class="bar" aria-hidden="true"><i style="width:' + Number(b.progress) + '%"></i></div><p class="pct">' + Number(b.progress) + "% read</p></li>";
   }).join("");

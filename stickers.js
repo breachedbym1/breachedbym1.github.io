@@ -190,5 +190,43 @@
     return svg("0 0 32 32", '<g filter="url(#stk-sm)">' + (MINI[name] || MINI.chart) + "</g>", "mini " + (cls || ""));
   }
 
-  window.STICKERS = { DEFS: DEFS, sheet: sheet, dash: dash, calc: calc, coffee: coffee, chip: chip, avatar: avatar, iso: iso, mini: mini };
+  function dots(x0, x1, y0, y1, fill) {
+    var o = "";
+    for (var y = y0; y <= y1; y += 5) for (var x = x0 + ((y - y0) % 10 ? 2.5 : 0); x <= x1; x += 5) o += '<circle cx="' + x + '" cy="' + y + '" r="0.8" fill="' + fill + '"/>';
+    return o;
+  }
+
+  var BOOKS = {
+    rocket:
+      '<rect width="120" height="178" fill="#f0b93a"/>' + dots(4, 118, 66, 116, "#c9921c") +
+      '<g stroke="#17181c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">' +
+      '<path d="M-4 184v-26c10-8 18-6 22 0 6-12 22-12 27-1 8-9 20-7 24 2 6-9 20-9 25 0 6-7 18-7 26 0v28z" fill="#fff"/>' +
+      '<g transform="translate(8 20) scale(.87)"><path d="M53 137c-2 10 3 14 10 23 7-9 12-13 10-23z" fill="#fff"/>' +
+      '<path d="M48 112l-13 15v14l14-7zM78 112l13 15v14l-14-7z" fill="#2f6bff"/>' +
+      '<path d="M63 62c14 13 19 29 17 49l-5 26H51l-5-26c-2-20 3-36 17-49z" fill="#fdfbf5"/>' +
+      '<path d="M63 62c6 5.5 10 11.5 13 18H50c3-6.5 7-12.5 13-18z" fill="#2f6bff"/>' +
+      '<circle cx="63" cy="101" r="8" fill="#9cc0ff"/><path d="M51 126h24" fill="none"/></g>' +
+      '<path d="M22 82v14M100 74v12M108 106v10M14 116v8" fill="none"/></g>',
+    dunes:
+      '<rect width="120" height="178" fill="#2f6bff"/>' + dots(4, 118, 50, 100, "#1d4fd0") +
+      '<g stroke="#17181c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">' +
+      '<circle cx="86" cy="76" r="17" fill="#fdfbf5"/>' +
+      '<path d="M-3 118c22-20 38-22 58-6 18-14 42-18 68 0v70H-3z" fill="#f7d98b"/>' +
+      '<path d="M55 112c14 12 26 18 68 20v50H20c26-18 40-42 35-70z" fill="#f0b93a"/>' +
+      '<path d="M-3 146c30-12 62-6 80 10 14 10 30 12 46 10v16H-3z" fill="#d99a22"/>' +
+      '<path d="M8 160c16-5 34-3 46 4M22 171c12-3 24-1 32 3M78 141c10 5 22 7 34 7" fill="none" stroke-width="1.8"/></g>',
+    capital:
+      '<rect width="120" height="178" fill="#efe9dc"/>' + dots(4, 118, 72, 172, "#cfc6b2") +
+      '<g stroke="#17181c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">' +
+      [22, 34, 46, 58, 70, 82, 94].map(function (x, i) { var h = [16, 20, 17, 22, 19, 23, 20][i]; return '<rect x="' + (x - 5) + '" y="' + (164 - h) + '" width="10" height="' + h + '" fill="#fdfbf5"/>'; }).join("") +
+      '<rect x="101" y="92" width="11" height="72" fill="#2f6bff"/>' +
+      '<path d="M12 164h104" fill="none"/>' +
+      '<path d="M16 134c26 0 46-6 60-24l12-22" fill="none" stroke="#17181c" stroke-width="6.5"/><path d="M16 134c26 0 46-6 60-24l12-22" fill="none" stroke="#f0b93a" stroke-width="3"/>' +
+      '<path d="M80 86l12-8 1 15z" fill="#f0b93a"/></g>'
+  };
+  function book(name) {
+    return '<svg viewBox="0 0 120 178" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (BOOKS[name] || "") + "</svg>";
+  }
+
+  window.STICKERS = { book: book, DEFS: DEFS, sheet: sheet, dash: dash, calc: calc, coffee: coffee, chip: chip, avatar: avatar, iso: iso, mini: mini };
 })();
