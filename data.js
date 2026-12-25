@@ -22,9 +22,9 @@ window.SITE = {
   location: "Ashburn, VA",
   timeZone: "America/New_York",
   school: "Finance · James Madison University",
-  tagline: "Finance student who likes to model things.",
+  tagline: "Finance Student",
   intro:
-    "I'm a junior at James Madison University studying finance. I'm most interested in financial modeling and data analytics: building models in Excel and Python, testing the assumptions behind them, and figuring out what the numbers actually say.",
+    "I'm a finance junior at JMU. I like building models in Excel and Python and working with the data behind them. Lately I've been reading about how aerospace and hardware companies forecast production and manage their supply chains.",
   lookingFor:
     "Looking for Summer 2027 internships",
 
