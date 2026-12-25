@@ -181,6 +181,12 @@
       }).join("") + "</ol>";
   }).join("");
 
+  $("read-list").innerHTML = S.reads.map(function (b) {
+    return '<li class="book reveal"><div class="cover ' + esc(b.cover) + '" aria-hidden="true"><b>' + esc(b.title) + "</b><span>" + esc(b.author) + "</span></div>" +
+      "<h3>" + esc(b.title) + '</h3><p class="by">' + esc(b.author) + '</p><p class="about-book">' + esc(b.about) + "</p>" +
+      '<div class="bar" aria-hidden="true"><i style="width:' + Number(b.progress) + '%"></i></div><p class="pct">' + Number(b.progress) + "% read</p></li>";
+  }).join("");
+
   $("skill-list").innerHTML = S.skills.map(function (g, i) {
     return '<div class="skill-row reveal"><div class="label"><b>' + String(i + 1).padStart(2, "0") + "</b>" + esc(g.group) + "</div>" +
       '<ul class="chips">' + g.items.map(function (t) { return '<li class="chip">' + esc(t) + "</li>"; }).join("") + "</ul></div>";
@@ -230,7 +236,7 @@
   }
 
   var navLinks = document.querySelectorAll(".topbar nav a, .ticks a");
-  var sections = ["top", "projects", "about", "skills", "updates", "contact"].map(function (id) { return $(id); });
+  var sections = ["top", "projects", "about", "skills", "reads", "updates", "contact"].map(function (id) { return $(id); });
   function setActive() {
     var line = window.innerHeight * 0.35, current = "top";
     sections.forEach(function (s) { if (s && s.getBoundingClientRect().top <= line) current = s.id; });
